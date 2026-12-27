@@ -32,7 +32,7 @@
 		"test:sast:trivy": "trivy fs --scanners vuln --ignore-unfixed --include-dev-deps --exit-code 1 --skip-files '**/bun.lock' --disable-telemetry . && trivy fs --config .github/trivy.yml --include-dev-deps --skip-files '**/bun.lock' --disable-telemetry .",
 		"test:sast:trufflehog": "trufflehog filesystem --only-verified --log-level=-1 ./",
 		"test:sast:zizmor": "zizmor .github",
-		"test:types": "tstyche",
+		"test:types": "tstyche --target '>=6.0 <8.0'",
 		"test:mutation": "stryker run",
 		"test:bench": "node --no-warnings=ExperimentalWarning --no-addons --pending-deprecation --frozen-intrinsics --experimental-bench --bench './packages/**/*.bench.js'",
 		"test:load": "for f in packages/*/*.load.js; do node ${f%.js}.server.js & pid=$!; k6 run -e LOAD_TEST=$f $f; code=$?; kill $pid; wait $pid; [ $code -eq 0 ] || exit $code; done",
@@ -82,8 +82,8 @@
 		"fast-check": "^4.0.0",
 		"husky": "^9.0.0",
 		"sast-json-schema": "^0.8.0",
-		"tstyche": "^7.0.0",
-		"typescript": "^7.0.0"
+		"tstyche": "^8.0.0",
+		"typescript": "^7.1.0"
 	},
 	"overrides": {
 		"@stryker-mutator/core": {
